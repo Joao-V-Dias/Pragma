@@ -1,0 +1,103 @@
+# =========================
+# Operating System Files
+# =========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# =========================
+# IDEs and Editors
+# =========================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.iml
+*.sublime-workspace
+*.sublime-project
+
+# =========================
+# Frontend (React Native / Node.js) - Pasta Pragma
+# =========================
+# Node modules
+Pragma/node_modules/
+node_modules/
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+.pnpm-debug.log
+
+# React Native specific
+Pragma/.expo/
+Pragma/dist/
+Pragma/npm-debug.*
+Pragma/*.jks
+Pragma/*.p8
+Pragma/*.p12
+Pragma/*.key
+Pragma/*.mobileprovision
+Pragma/*.orig.*
+
+# Android / iOS build folders (if ejected/bare workflow)
+Pragma/android/app/build/
+Pragma/android/.gradle/
+Pragma/android/local.properties
+Pragma/ios/build/
+Pragma/ios/Pods/
+Pragma/ios/.symlinks/
+
+# =========================
+# Backend (Java / Spring Boot / Maven) - Pasta Pragma-System
+# =========================
+# Maven
+Pragma-System/target/
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Gradle (just in case)
+Pragma-System/.gradle/
+Pragma-System/build/
+.gradle/
+build/
+
+# Spring Boot
+Pragma-System/*.log
+
+# Java files
+*.class
+*.log
+*.ctxt
+.mtj.tmp/
+
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# =========================
+# Miscellaneous
+# =========================
+coverage/
+.nyc_output/
+*.pid
+*.seed
+*.pid.lock
