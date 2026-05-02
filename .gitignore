@@ -54,10 +54,10 @@ Pragma/ios/Pods/
 Pragma/ios/.symlinks/
 
 # =========================
-# Backend (Java / Spring Boot / Maven) - Pasta Pragma-System
+# Backend (Java / Spring Boot / Maven) - Pasta Pragma_System
 # =========================
 # Maven
-Pragma-System/target/
+Pragma_System/target/
 target/
 pom.xml.tag
 pom.xml.releaseBackup
@@ -70,13 +70,13 @@ buildNumber.properties
 .mvn/wrapper/maven-wrapper.jar
 
 # Gradle (just in case)
-Pragma-System/.gradle/
-Pragma-System/build/
+Pragma_System/.gradle/
+Pragma_System/build/
 .gradle/
 build/
 
 # Spring Boot
-Pragma-System/*.log
+Pragma_System/*.log
 
 # Java files
 *.class
