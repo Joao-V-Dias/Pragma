@@ -70,7 +70,7 @@ export default function Home({ navigation }) {
         </View>
       )}
 
-      <Text style={styles.footerText}>Fase 5: Integração Completa</Text>
+      <Text style={styles.footerText}>Fase 6: Sistema Finalizado</Text>
     </View>
   );
 }

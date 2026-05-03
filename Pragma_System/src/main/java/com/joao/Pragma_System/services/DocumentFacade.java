@@ -20,10 +20,10 @@ public class DocumentFacade {
     }
 
     public Documento simplifyDocument(MultipartFile file) throws IOException {
-        // 1. OCR: Extrair texto do arquivo (Simulado pelo MockOcrService)
+        // 1. OCR: Extrair texto do arquivo usando RealOcrService (Tesseract/PDFBox)
         String extractedText = ocrService.extractText(file);
         
-        // 2. NLP: Processar o texto para simplificar jargões (Simulado pelo MockNlpService)
+        // 2. NLP: Processar o texto para simplificar jargões usando RealNlpService (IA/Processamento Avançado)
         return nlpService.processText(extractedText);
     }
 }

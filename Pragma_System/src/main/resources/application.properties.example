@@ -1,0 +1,5 @@
+spring.application.name=Pragma_System
+
+# Configuração de IA (Fase 6)
+# Obtenha sua chave em https://aistudio.google.com/
+pragma.ai.api-key=COLE_SUA_CHAVE_AQUI
