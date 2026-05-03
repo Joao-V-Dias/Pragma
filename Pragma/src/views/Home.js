@@ -1,18 +1,37 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
 import { FileUp, Image as ImageIcon } from 'lucide-react-native';
+import * as DocumentPicker from 'expo-document-picker';
+import { simplifyDocument } from '../services/api';
 
 export default function Home({ navigation }) {
   const [loading, setLoading] = useState(false);
 
-  const handleSimulatedUpload = () => {
-    setLoading(true);
-    
-    // Simula o tempo de processamento conforme RNF01
-    setTimeout(() => {
+  const handleUpload = async () => {
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: ['application/pdf', 'image/*'],
+      });
+
+      if (result.canceled) return;
+
+      setLoading(true);
+      const asset = result.assets[0];
+      
+      // Chamada real para a API do backend
+      const data = await simplifyDocument({
+        uri: asset.uri,
+        name: asset.name,
+        mimeType: asset.mimeType,
+      });
+
       setLoading(false);
-      navigation.navigate('Result');
-    }, 2000);
+      navigation.navigate('Result', { data });
+    } catch (error) {
+      setLoading(false);
+      Alert.alert('Erro', 'Não foi possível processar o documento. Verifique se o servidor backend está rodando.');
+      console.error(error);
+    }
   };
 
   return (
@@ -27,16 +46,16 @@ export default function Home({ navigation }) {
         
         <TouchableOpacity 
           style={styles.uploadButton} 
-          onPress={handleSimulatedUpload}
+          onPress={handleUpload}
           disabled={loading}
         >
           <FileUp color="#FFF" size={32} />
-          <Text style={styles.buttonText}>Enviar PDF</Text>
+          <Text style={styles.buttonText}>Enviar Documento</Text>
         </TouchableOpacity>
 
         <TouchableOpacity 
           style={[styles.uploadButton, styles.secondaryButton]} 
-          onPress={handleSimulatedUpload}
+          onPress={() => Alert.alert('Em breve', 'A função de câmera será implementada na próxima etapa.')}
           disabled={loading}
         >
           <ImageIcon color="#6200EE" size={32} />
@@ -51,7 +70,7 @@ export default function Home({ navigation }) {
         </View>
       )}
 
-      <Text style={styles.footerText}>Fase 4: Navegação e Mocks de UI</Text>
+      <Text style={styles.footerText}>Fase 5: Integração Completa</Text>
     </View>
   );
 }
