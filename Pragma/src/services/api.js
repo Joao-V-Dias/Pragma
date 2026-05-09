@@ -1,4 +1,4 @@
-const BASE_URL = 'http://10.0.2.2:8080/api'; // IP padrão para acessar o localhost do host no Android Emulator
+const BASE_URL = 'http://192.168.1.8:8080/api'; // IP do host na rede local
 
 export const simplifyDocument = async (file) => {
   const formData = new FormData();

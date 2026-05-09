@@ -44,18 +44,24 @@ public class RealOcrService implements OcrService {
     }
 
     private String extractTextFromImage(MultipartFile file) throws IOException {
-        // Tesseract precisa de um arquivo físico no disco
-        File tempFile = Files.createTempFile("pragma-ocr-", ".tmp").toFile();
+        // Tesseract precisa de um arquivo físico no disco com extensão correta
+        String originalFilename = file.getOriginalFilename();
+        String extension = (originalFilename != null && originalFilename.contains(".")) 
+                           ? originalFilename.substring(originalFilename.lastIndexOf(".")) 
+                           : ".jpg";
+
+        File tempFile = Files.createTempFile("pragma-ocr-", extension).toFile();
         try (FileOutputStream fos = new FileOutputStream(tempFile)) {
             fos.write(file.getBytes());
         }
 
         ITesseract tesseract = new Tesseract();
         
-        // NOTA: Para rodar o Tesseract localmente, você precisa baixar os arquivos .traineddata 
-        // e definir o caminho aqui. Ex: tesseract.setDatapath("C:/tessdata");
-        // Se o Tesseract não estiver configurado, retornaremos um aviso informativo.
-        
+        // Caminho padrão de instalação no Windows. 
+        // Se você instalou em outro lugar, ajuste este caminho:
+        tesseract.setDatapath("C:/Program Files/Tesseract-OCR/tessdata");
+        tesseract.setLanguage("por+eng"); // Tenta ler em Português e Inglês
+
         try {
             // Tenta realizar o OCR
             return tesseract.doOCR(tempFile);

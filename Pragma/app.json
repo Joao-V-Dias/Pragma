@@ -13,15 +13,33 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Este aplicativo precisa de acesso à câmera para tirar fotos de documentos.",
+        "NSPhotoLibraryUsageDescription": "Este aplicativo precisa de acesso à sua galeria para selecionar documentos."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ],
       "edgeToEdgeEnabled": true
     },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "O aplicativo precisa de acesso às suas fotos para processar documentos.",
+          "cameraPermission": "O aplicativo precisa de acesso à câmera para tirar fotos de documentos."
+        }
+      ]
+    ],
     "web": {
       "favicon": "./assets/favicon.png"
     }

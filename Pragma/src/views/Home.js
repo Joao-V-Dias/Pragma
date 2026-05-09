@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
 import { FileUp, Image as ImageIcon } from 'lucide-react-native';
 import * as DocumentPicker from 'expo-document-picker';
+import * as ImagePicker from 'expo-image-picker';
 import { simplifyDocument } from '../services/api';
 
 export default function Home({ navigation }) {
@@ -34,6 +35,48 @@ export default function Home({ navigation }) {
     }
   };
 
+  const handleTakePhoto = async () => {
+    try {
+      // Pedir permissão para usar a câmera
+      const { status } = await ImagePicker.requestCameraPermissionsAsync();
+      if (status !== 'granted') {
+        Alert.alert('Permissão Negada', 'Desculpe, precisamos de permissão para acessar a câmera.');
+        return;
+      }
+
+      // Abrir a câmera
+      const result = await ImagePicker.launchCameraAsync({
+        mediaTypes: 'images',
+        allowsEditing: false, // Desativado para manter a resolução original sem crop
+        quality: 1,           // Qualidade máxima
+      });
+
+      if (result.canceled) return;
+
+      setLoading(true);
+      const asset = result.assets[0];
+      
+      // Extrair nome e tipo do arquivo da URI
+      const filename = asset.uri.split('/').pop();
+      const match = /\.(\w+)$/.exec(filename);
+      const type = match ? `image/${match[1]}` : `image`;
+
+      // Chamada para a API do backend
+      const data = await simplifyDocument({
+        uri: asset.uri,
+        name: filename,
+        mimeType: type,
+      });
+
+      setLoading(false);
+      navigation.navigate('Result', { data });
+    } catch (error) {
+      setLoading(false);
+      Alert.alert('Erro', 'Não foi possível processar a foto. Verifique se o servidor backend está rodando.');
+      console.error(error);
+    }
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -55,7 +98,7 @@ export default function Home({ navigation }) {
 
         <TouchableOpacity 
           style={[styles.uploadButton, styles.secondaryButton]} 
-          onPress={() => Alert.alert('Em breve', 'A função de câmera será implementada na próxima etapa.')}
+          onPress={handleTakePhoto}
           disabled={loading}
         >
           <ImageIcon color="#6200EE" size={32} />
